@@ -129,68 +129,63 @@ EOF</pre>
             └── pdata</pre>
 <p>In the message box, use the folder or <b>+</b> control to add <code>My-NMR-project</code>, and allow access when asked. Keep the Claude app open while it works.</p></div></div>
 
-<div class="step"><div class="n">7</div><div><h3>Fill in the three-block template</h3>
-<p>Describe your experiment, say what you want to know, then add anything else. </p>
+<div class="step"><div class="n">7</div><div><h3>Write your prompt for SpecDeck</h3>
+<p>A good prompt has three blocks: your <b>experimental design</b>, the <b>data analysis</b> you want, and <b>anything else</b> Claude should do. This example measures ethanol in <i>C. albicans</i> culture supernatant. Copy it, change the details to match your experiment, and delete what you don't need.</p>
 <p><b>Always include the volumes you mixed in each tube.</b> NMR measures the concentration in the tube, after dilution. Claude needs the volumes to compare that with your original sample. For example, 100 µL of a 1 mM standard in a 500 µL tube should measure 0.2 mM, not 1 mM.</p>
-<pre class="wrap" id="p2">1. EXPERIMENTAL DESIGN
-Data folder:
-Standards (concentrations and volumes per tube):
-Biological samples (names, groups, replicates and volumes per tube):
-Spike-in samples (names, spike concentrations and volumes per tube):
-Reference compound and its concentration in the final tube:
-Runs to leave out:
-
-2. DATA ANALYSIS
-Standards
-- Calculate each concentration from the reference peak. Does it match the known concentration?
-
-Spike-ins
-- Subtract what was already in the unspiked sample. How much of the added spike is recovered?
-
-Biological samples
-- Label each peak with the most likely molecule. Mark peaks that are uncertain, unknown or overlapping.
-- Give the area of each labeled peak.
-- Calculate the concentration of these molecules in the original sample:
-- For each molecule, use a peak that does not overlap with others. Tell me which peak you used and how many protons it represents.
-- Compare the replicates and groups.
-
-3. ANYTHING ELSE
-- Use SpecDeck to make an interactive report and open it here.
-- Save an HTML copy in my data folder so I can open it in Safari.
-- Tell me about any tube that looks wrong.
-- Do not change my original data.</pre>
-<button class="copy" id="c-p2" data-for="p2">Copy blank template</button>
-<p>Delete any part of the data analysis that you don't need.</p>
-<p><b>Example: ethanol standards, spike-ins and WT supernatants</b></p>
 <pre class="wrap" id="p4">1. EXPERIMENTAL DESIGN
-Data folder: Data
-Standards: ethanol at 0.01, 0.05, 0.1, 0.5, 1, 2, 5, 10 and 20 mM. Each tube has 100 uL standard + 400 uL buffer mix.
-Biological samples: supernatant from WT replicates A, B and C (New D2O tubes, no spike). Each tube has 100 uL supernatant + 400 uL buffer mix.
-Spike-in samples: WT A, B and C, each with 25 mM or 50 mM ethanol. Each tube has 90 uL supernatant + 10 uL ethanol + 400 uL buffer mix.
-Reference: TSP-d4, 0.0397 mM in the final tube.
-Runs to leave out: Old D2O tubes, and experiment 10 of the 0.1 and 0.5 mM standards.
+Goal: measure ethanol, glucose and other molecules in C. albicans WT culture supernatant, and use standards and spike-ins to check that the measurements are accurate.
+Data folder: Data. Each folder inside it is one tube, named after the sample.
+NMR method: 1H at 700 MHz and 298 K, water suppression (zgesgp), 32 scans, 6 s relaxation delay.
+Reference: TSP-d4, 0.0397 mM in the final tube. It gives one peak at 0 ppm from 9 protons.
+Buffer mix: D2O with TSP-d4. Every tube has 400 uL buffer mix in a total of 500 uL.
+Blanks: the two Water tubes. They contain no ethanol.
+Standards: ethanol at 0.01, 0.05, 0.1, 0.5, 1, 2, 5, 10 and 20 mM before mixing. Each tube has 100 uL standard + 400 uL buffer mix.
+Biological samples: culture supernatant from C. albicans WT, replicates A, B and C (the New D2O Unspiked tubes). Each tube has 100 uL supernatant + 400 uL buffer mix.
+Spike-in samples: C. albicans WT supernatant A, B and C, each spiked with ethanol at two levels. Each tube has 90 uL supernatant + 10 uL of a 25 mM or 50 mM ethanol stock + 400 uL buffer mix.
+Runs to leave out: the Old D2O tubes, and experiment 10 of the 0.1 and 0.5 mM standards.
 
 2. DATA ANALYSIS
+Quality check
+- List every tube you find and match it to the design above. Tell me what is missing or extra.
+- Check that all tubes were measured with the same settings.
+- For each spectrum, check that TSP is at 0 ppm, the baseline is flat, and the peaks are sharp and symmetrical.
+- Compare the TSP area across all tubes. It should be similar, because every tube has the same amount.
+
 Standards
-- Calculate ethanol from the TSP-d4 peak. Does it match the known concentration?
+- Calculate the ethanol concentration from the TSP-d4 peak. Use the CH3 peak, and check it with the CH2 peak.
+- Plot the computed concentration vs the known concentration. Include the line where they are equal.
+- Give the slope, intercept and R2 of the fit, and the percent error of each standard.
+- Use the blanks to estimate the lowest ethanol concentration we can detect and the lowest we can measure reliably.
 
 Spike-ins
-- Subtract the ethanol already in the matching sample without a spike. How much of the added ethanol is recovered?
+- Calculate how much ethanol was added to each tube from the volumes.
+- Subtract the ethanol that came from the supernatant. Use 90% of the matching unspiked tube, because the spiked tube has 90 uL supernatant instead of 100 uL.
+- Calculate the percent recovery of the added ethanol. Flag anything outside 80-120%.
+- Check that peaks other than ethanol, such as glucose, are about 90% of the unspiked tube. If they are not, the tubes do not contain the expected amount of supernatant.
 
 Biological samples
 - Label each peak with the most likely molecule. Mark peaks that are uncertain, unknown or overlapping.
-- Give the area of each labeled peak.
-- Calculate the concentration of these molecules in the original supernatant: ethanol and glucose.
+- Calculate the area of each labeled peak.
 - For each molecule, use a peak that does not overlap with others. Tell me which peak you used and how many protons it represents.
-- Compare replicates A, B and C.
+- Calculate the concentration of every labeled molecule in the original supernatant. Make sure to include ethanol and glucose. For glucose, add the alpha and beta forms together.
+- If a molecule has no clean peak, say so and mark its concentration as an estimate.
+- Compare replicates A, B and C. Give the mean, standard deviation and percent variation for each molecule, and plot the individual values.
 
 3. ANYTHING ELSE
-- Use SpecDeck to make an interactive report and open it here.
-- Save an HTML copy in my data folder so I can open it in Safari.
-- Tell me about any tube that looks wrong.
+- If anything in the design is missing or unclear, ask me before you start.
+- Use SpecDeck to make an interactive report and open it here. Include the labeled spectra, the plots and the result tables.
+- Save an HTML copy of the report and a spreadsheet of the results in my data folder.
+- List the formulas, settings and assumptions you used.
+- Tell me about any tube that looks wrong, and what to check or run again.
 - Do not change my original data.</pre>
-<button class="copy" id="c-p4" data-for="p4">Copy example</button>
-</div></div>
+<button class="copy" id="c-p4" data-for="p4">Copy example prompt</button>
+<p><b>If your experiment has more to it,</b> describe it in block 1 and add the matching line to block 2:</p>
+<dl>
+<dt>Several strains or conditions</dt><dd>"Compare the groups. Show every replicate, and tell me which differences are statistically significant after correcting for multiple tests."</dd>
+<dt>A fresh medium control</dt><dd>"Subtract the fresh medium to show what the cells consumed and what they produced."</dd>
+<dt>Several time points</dt><dd>"Plot each concentration over time and calculate how fast it is consumed or produced."</dd>
+<dt>Cell density (OD600)</dt><dd>"Divide each change in concentration by OD600, so cultures with different growth can be compared."</dd>
+</dl></div></div>
 
 <div class="step"><div class="n">8</div><div><h3>Explore the report and ask questions</h3>
 <p>The report opens in the chat and stays in your SpecDeck library. Click a peak's diamond marker to read about it, then ask Claude about it in the same chat. Include the sample and ppm so it knows which peak you mean. For example:</p>
@@ -240,7 +235,7 @@ Biological samples
 <dt>The spectrum is empty or looks wrong</dt><dd>Check that <code>pdata/1/1r</code> exists. If it doesn't, ask Claude to process the raw <code>fid</code>.</dd>
 </dl></div></section>
 
-<footer class="band soft"><div class="in"><p><small>Tested on December 25, 2026 in Cowork on one Mac: opening the library and a report, reading a Bruker experiment, labeling peaks, creating a browser link and saving an HTML copy. That Mac already had SpecDeck's analysis tools, so the first line of step 3 has not been tested on a new Mac. The step 4 block was tested on sample settings, not yet on a Mac. App labels may change.</small></p>
+<footer class="band soft"><div class="in"><p><small>Tested on December 25, 2026 in Cowork on one Mac: opening the library and a report, reading a Bruker experiment, labeling peaks, creating a browser link and saving an HTML copy. That Mac already had SpecDeck's analysis tools, so the first line of step 3 has not been tested on a new Mac. The step 4 block was tested on sample settings, not yet on a Mac. An earlier, shorter version of the example prompt was tested in a new chat. App labels may change.</small></p>
 <p><small>More help: <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">Get started with Claude Cowork</a>, <a href="https://services.dartmouth.edu/TDClient/1806/Portal/KB/Article/172412/Claude-Cowork-Safety-and-Best-Practices">Dartmouth's Cowork safety advice</a>, <a href="https://services.dartmouth.edu/TDClient/1806/Portal/KB/Article/170732/AI-Data-Sensitivity-Guide">Dartmouth's AI data sensitivity guide</a> and <a href="https://github.com/oxpig/SpecDeck">SpecDeck on GitHub</a>.</small></p></div></footer>
 
 <script>
