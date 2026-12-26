@@ -197,6 +197,20 @@ Biological samples
 <p>You can do this in two ways:</p>
 <ul><li><b>Live link:</b> ask Claude, "Give me a SpecDeck browser link to this report," and open the link in Safari. It works only on your Mac, while Claude is running.</li>
 <li><b>HTML copy:</b> in Finder, Control-click the <code>.html</code> file in your data folder and choose <b>Open With &gt; Safari</b>. It works offline and you can send it to someone, but it doesn't update. It contains your data, so share it carefully.</li></ul></div></div>
+
+<div class="step"><div class="n">10</div><div><h3>Download the results spreadsheet</h3>
+<ol><li>In Finder, look in your data folder for a file ending in <code>.xlsx</code>. If you used the prompt in step 7, Claude may have made it already.</li>
+<li>If there is no <code>.xlsx</code> file, copy this prompt and send it to Claude in the same chat as your report:</li></ol>
+<pre class="wrap" id="p9">Create an Excel spreadsheet (.xlsx) of the results in this report and save it in my data folder. Include:
+- the concentration of each molecule in each sample, with the mean, standard deviation and percent variation
+- the results for the standards, blanks and spike-ins
+- the peak areas and number of protons used
+- working formulas, so I can see how each number was calculated
+- a list of tubes that look wrong
+Use the same numbers as the SpecDeck report. Do not change my original data.</pre>
+<button class="copy" id="c-p9" data-for="p9">Copy prompt</button>
+<ol start="3"><li>When Claude finishes, double-click the <code>.xlsx</code> file in your data folder. It opens in Excel or Numbers.</li></ol>
+<p><b>The spreadsheet doesn't look like the report in Safari.</b> They are two separate files from the same analysis. Use the report to look at spectra and peak labels, and the spreadsheet to check numbers and formulas. If you ask Claude to change the report, ask it to update the spreadsheet too.</p></div></div>
 </div></section>
 
 <section class="band" id="explore"><div class="in"><h2>Use the plot</h2>
