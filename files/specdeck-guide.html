@@ -133,16 +133,16 @@ EOF</pre>
 <p>A good prompt has three blocks: your <b>experimental design</b>, the <b>data analysis</b> you want, and <b>anything else</b> Claude should do. This example measures ethanol in <i>C. albicans</i> culture supernatant. Copy it, change the details to match your experiment, and delete what you don't need.</p>
 <p><b>Always include the volumes you mixed in each tube.</b> NMR measures the concentration in the tube, after dilution. Claude needs the volumes to compare that with your original sample. For example, 100 µL of a 1 mM standard in a 500 µL tube should measure 0.2 mM, not 1 mM.</p>
 <pre class="wrap" id="p4">1. EXPERIMENTAL DESIGN
-Goal: measure ethanol, glucose and other molecules in C. albicans WT culture supernatant, and use standards and spike-ins to check that the measurements are accurate.
-Data folder: Data. Each folder inside it is one tube, named after the sample.
-NMR method: 1H at 700 MHz and 298 K, water suppression (zgesgp), 32 scans, 6 s relaxation delay.
-Reference: TSP-d4, 0.0397 mM in the final tube. It gives one peak at 0 ppm from 9 protons.
-Buffer mix: D2O with TSP-d4. Every tube has 400 uL buffer mix in a total of 500 uL.
-Blanks: the two Water tubes. They contain no ethanol.
-Standards: ethanol at 0.01, 0.05, 0.1, 0.5, 1, 2, 5, 10 and 20 mM before mixing. Each tube has 100 uL standard + 400 uL buffer mix.
-Biological samples: culture supernatant from C. albicans WT, replicates A, B and C (the New D2O Unspiked tubes). Each tube has 100 uL supernatant + 400 uL buffer mix.
-Spike-in samples: C. albicans WT supernatant A, B and C, each spiked with ethanol at two levels. Each tube has 90 uL supernatant + 10 uL of a 25 mM or 50 mM ethanol stock + 400 uL buffer mix.
-Runs to leave out: the Old D2O tubes, and experiment 10 of the 0.1 and 0.5 mM standards.
+- Goal: measure ethanol, glucose and other molecules in C. albicans WT culture supernatant, and use standards and spike-ins to check that the measurements are accurate.
+- Data folder: Data. Each folder inside it is one tube, named after the sample.
+- NMR method: 1H at 700 MHz and 298 K, water suppression (zgesgp), 32 scans, 6 s relaxation delay.
+- Reference: TSP-d4, 0.0397 mM in the final tube. It gives one peak at 0 ppm from 9 protons.
+- Buffer mix: D2O with TSP-d4. Every tube has 400 uL buffer mix in a total of 500 uL.
+- Blanks: the two Water tubes. They contain no ethanol.
+- Standards: ethanol at 0.01, 0.05, 0.1, 0.5, 1, 2, 5, 10 and 20 mM before mixing. Each tube has 100 uL standard + 400 uL buffer mix.
+- Biological samples: culture supernatant from C. albicans WT, replicates A, B and C (the New D2O Unspiked tubes). Each tube has 100 uL supernatant + 400 uL buffer mix.
+- Spike-in samples: C. albicans WT supernatant A, B and C, each spiked with ethanol at two levels. Each tube has 90 uL supernatant + 10 uL of a 25 mM or 50 mM ethanol stock + 400 uL buffer mix.
+- Runs to leave out: the Old D2O tubes, and experiment 10 of the 0.1 and 0.5 mM standards.
 
 2. DATA ANALYSIS
 Quality check
