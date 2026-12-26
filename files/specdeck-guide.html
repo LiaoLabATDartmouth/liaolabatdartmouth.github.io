@@ -16,7 +16,7 @@ p,ul,ol{margin:10px 0;max-width:68ch}ul,ol{padding-left:1.3em}li{margin:5px 0}a{
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
 .top{background:var(--sky);color:light-dark(#10223a,#fff)}.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center}
 .top p{font-size:18px}.top svg{width:100%;height:auto;display:block}
-nav{display:flex;gap:22px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}
+nav{padding:14px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}nav .in{display:flex;gap:22px}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 .soft{background:var(--soft)}
 .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 18px;padding:26px 0;border-top:1px solid var(--line)}
@@ -42,7 +42,7 @@ small{font-size:14px}
 <g font-family="Inter,sans-serif" font-size="20" fill="#10223a" text-anchor="middle"><text x="160" y="172">CH₂</text><text x="365" y="85">CH₃</text><text x="483" y="202">TSP</text><text x="160" y="346">3.66</text><text x="365" y="346">1.19</text><text x="483" y="346">0 ppm</text></g>
 </svg></div></header>
 
-<nav class="scroll" aria-label="Sections"><a href="#steps">Steps</a><a href="#explore">Use the plot</a><a href="#check">Check the results</a><a href="#fix">Fix problems</a></nav>
+<nav aria-label="Sections"><div class="in scroll"><a href="#steps">Steps</a><a href="#explore">Use the plot</a><a href="#check">Check the results</a><a href="#fix">Fix problems</a></div></nav>
 
 <section class="band soft" id="steps"><div class="in"><h2>From setup to interactive plot</h2>
 
