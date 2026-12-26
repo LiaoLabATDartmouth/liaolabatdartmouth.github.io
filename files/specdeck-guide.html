@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpecDeck student guide</title>
+<meta name="description" content="A step-by-step guide to viewing and analyzing NMR spectra with SpecDeck and Claude Cowork on a Mac.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--soft:light-dark(#eaf5fc,#13263c);--line:light-dark(#c4dfef,#2a4561);--sky:light-dark(#4fb3e8,#1b5f8a);--hot:#ff7a1a;--link:light-dark(#0b5e8e,#8fd0f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:20px;line-height:1.25}
+p,ul,ol{margin:10px 0;max-width:68ch}ul,ol{padding-left:1.3em}li{margin:5px 0}a{color:var(--link)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+.top{background:var(--sky);color:light-dark(#10223a,#fff)}.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center}
+.top p{font-size:18px}.top svg{width:100%;height:auto;display:block}
+nav{display:flex;gap:22px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+.soft{background:var(--soft)}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 18px;padding:26px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}.side{width:100%;max-width:520px;height:auto;display:block;margin:12px 0}
+.n{width:44px;height:44px;border-radius:50%;background:var(--sky);color:light-dark(#10223a,#fff);font:600 21px/44px Outfit,sans-serif;text-align:center}
+pre{background:light-dark(#10223a,#050d17);color:#eaf5fc;padding:16px;border-radius:8px;font:14px/1.55 ui-monospace,Menlo,monospace;margin:6px 0 0}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}code{font:14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 18px;margin-top:10px;border:0;border-radius:8px;background:var(--hot);color:#10223a;font:600 16px Inter,sans-serif;cursor:pointer}
+.copy:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+dl{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);margin:16px 0 0}dt,dd{margin:0;padding:12px 16px 12px 0;border-top:1px solid var(--line)}dt{font-weight:600}
+small{font-size:14px}
+@media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dd{border:0;padding-top:0}}
+</style></head><body>
+
+<header class="band top"><div class="in">
+<div><h1>View your NMR spectra in Safari with SpecDeck and Claude Cowork</h1></div>
+<svg viewBox="0 0 560 380" role="img" aria-label="Drawing of a browser window showing an ethanol proton spectrum with clickable markers above the peaks">
+<rect x="14" y="18" width="540" height="358" rx="16" fill="#10223a" opacity=".22"/><rect x="6" y="8" width="540" height="358" rx="16" fill="#fff"/>
+<path d="M6 56V24a16 16 0 0 1 16-16h508a16 16 0 0 1 16 16v32z" fill="#dcebf5"/><circle cx="32" cy="32" r="7" fill="#ff7a1a"/><circle cx="54" cy="32" r="7" fill="#9db9cc"/><circle cx="76" cy="32" r="7" fill="#9db9cc"/>
+<rect x="120" y="19" width="310" height="26" rx="13" fill="#fff"/><text x="275" y="38" text-anchor="middle" font-size="17" font-family="Inter,sans-serif" fill="#10223a">my_report.html</text>
+<path d="M36 312H128l5-34 5 34h5l5-98 5 98h5l5-98 5 98h5l5-34 5 34H342l6-92 6 92h5l6-186 6 186h5l6-92 6 92H478l5-70 5 70H520" fill="none" stroke="#0b5e8e" stroke-width="3.5" stroke-linejoin="round"/>
+<g fill="#ff7a1a"><circle cx="160" cy="190" r="10"/><circle cx="365" cy="103" r="10"/><circle cx="483" cy="220" r="10"/></g>
+<g font-family="Inter,sans-serif" font-size="20" fill="#10223a" text-anchor="middle"><text x="160" y="172">CH₂</text><text x="365" y="85">CH₃</text><text x="483" y="202">TSP</text><text x="160" y="346">3.66</text><text x="365" y="346">1.19</text><text x="483" y="346">0 ppm</text></g>
+</svg></div></header>
+
+<nav class="scroll" aria-label="Sections"><a href="#steps">Steps</a><a href="#explore">Use the plot</a><a href="#check">Check the results</a><a href="#fix">Fix problems</a></nav>
+
+<section class="band soft" id="steps"><div class="in"><h2>From setup to interactive plot</h2>
+
+<div class="step"><div class="n">1</div><div><h3>Install Claude and request Cowork access from Dartmouth</h3>
+<ol><li>Download the Claude desktop app from <a href="https://claude.com/download">claude.com/download</a> and install it.</li>
+<li>Open it, enter your Dartmouth email, choose <b>Continue with SSO</b> and sign in with your NetID. Dartmouth's <a href="https://services.dartmouth.edu/TDClient/1806/Portal/KB/Article/172298/Claude-Getting-Started-for-Students">Claude guide for students</a> has sign-in help.</li>
+<li>Go to Dartmouth's <a href="https://services.dartmouth.edu/TDClient/1806/Portal/Requests/Service/56656/Claude-Cowork-Request">Claude Cowork Request</a> page and click <b>Request Claude Cowork</b>.</li>
+<li>Complete the AI training that Dartmouth sends you through Litmos.</li>
+<li>Wait for access. It isn't available immediately after you submit the request.</li></ol>
+<p><b>Students, check first:</b> as of December 2026, the request page lists Cowork as available to faculty and staff. Ask your supervisor or the ITC Service Desk (603-646-2999) whether you can get access before you submit.</p></div></div>
+
+<div class="step"><div class="n">2</div><div><h3>Download SpecDeck from the command line</h3>
+<p>Decide where you want to keep SpecDeck. Any folder on your Mac works. Open the <b>Terminal</b> app and go there with <code>cd</code>. For example, for your Documents folder:</p>
+<pre id="p5">cd ~/Documents</pre>
+<button class="copy" id="c-p5" data-for="p5">Copy</button>
+<p>For another folder, type <code>cd</code> and a space, drag the folder from Finder into Terminal, and press Return. Then download SpecDeck and go into its folder:</p>
+<pre id="p6">git clone https://github.com/oxpig/SpecDeck
+cd SpecDeck</pre>
+<button class="copy" id="c-p6" data-for="p6">Copy download commands</button>
+<p>Stay in this Terminal window for steps 3 and 4. If you close it, open a new one and use <code>cd</code> to go back into the <code>SpecDeck</code> folder.</p>
+<p>If your Mac asks to install the command line developer tools, click <b>Install</b>, wait for it to finish, then run both lines again.</p></div></div>
+
+<div class="step"><div class="n">3</div><div><h3>Set up SpecDeck and check that it works</h3>
+<p>The first line downloads SpecDeck's analysis tools and can take several minutes. The second checks that SpecDeck starts.</p>
+<pre id="p7">sh plugins/specdeck/scripts/science runtime setup
+sh plugins/specdeck/scripts/launch-node plugins/specdeck/scripts/check-installation.mjs claude-desktop</pre>
+<button class="copy" id="c-p7" data-for="p7">Copy setup commands</button>
+<p>Go on when the first line reports <code>ready</code> and the second prints <code>{"status":"ready","tools":30}</code>.</p></div></div>
+
+<div class="step"><div class="n">4</div><div><h3>Connect SpecDeck to the Claude app</h3>
+<ol><li>Quit Claude completely with <b>Cmd+Q</b>.</li>
+<li>Copy the whole block below, paste it into Terminal and press Return. It copies the part of SpecDeck that Claude runs into a hidden folder called <code>.specdeck</code> in your home folder, backs up your Claude settings file, and adds SpecDeck to it.</li></ol>
+<pre id="p8">python3 - &lt;&lt;'EOF'
+import json, shutil, time
+from pathlib import Path
+src = Path.cwd() / "plugins/specdeck"
+if not src.is_dir():
+    raise SystemExit("Go into the SpecDeck folder with cd, then paste this block again.")
+app = Path.home() / ".specdeck"
+shutil.copytree(src, app, dirs_exist_ok=True)
+cfg = Path.home() / "Library/Application Support/Claude/claude_desktop_config.json"
+text = cfg.read_text() if cfg.exists() else ""
+data = json.loads(text) if text.strip() else {}
+if text:
+    shutil.copy(cfg, cfg.with_name(f"claude_desktop_config.backup-{int(time.time())}.json"))
+data.setdefault("mcpServers", {})["specdeck"] = {
+    "command": "/bin/sh",
+    "args": [f"{app}/scripts/launch-node", f"{app}/hosts/claude/launch.mjs"]}
+cfg.write_text(json.dumps(data, indent=2))
+print("SpecDeck added")
+EOF</pre>
+<button class="copy" id="c-p8" data-for="p8">Copy connection block</button>
+<ol start="3"><li>When it prints <code>SpecDeck added</code>, reopen Claude.</li>
+<li>Go to <b>Settings &gt; Desktop app</b>, click <b>Manage</b> next to <b>Extensions</b>, and find <b>Local MCP servers</b>. <code>specdeck</code> should be listed without a red <b>Failed</b> label.</li></ol>
+<p>Claude runs the hidden copy, so you can move the SpecDeck folder later. If you download a newer version, repeat steps 3 and 4.</p></div></div>
+
+<div class="step"><div class="n">5</div><div><h3>Open the SpecDeck library in Cowork</h3>
+<svg class="side" viewBox="0 0 520 170" role="img" aria-label="Drawing of the top of the Claude sidebar. The speech-bubble button on the left is selected. The code button on the right is not used.">
+<rect x="4" y="4" width="512" height="162" rx="14" fill="#e9eaec"/><rect x="24" y="22" width="132" height="54" rx="12" fill="#cfd1d4"/><rect x="28" y="26" width="62" height="46" rx="10" fill="#fff" stroke="#ff7a1a" stroke-width="4"/>
+<g fill="none" stroke="#10223a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M47 55l-1 6 6-3a11 11 0 1 0-5-3z"/><path d="M69 47a8 8 0 0 1 3 13l1 4-5-2a8 8 0 0 1-9-3"/></g>
+<text x="123" y="56" text-anchor="middle" font-size="20" font-family="ui-monospace,Menlo,monospace" fill="#6b7078">&lt;/&gt;</text>
+<g font-family="Inter,sans-serif" fill="#10223a"><text x="176" y="44" font-size="20" font-weight="600">Select the speech bubbles</text><text x="176" y="69" font-size="18">Not &lt;/&gt;, which is Claude Code</text><text x="32" y="132" font-size="30">+</text><text x="66" y="131" font-size="22">New</text><text x="176" y="131" font-size="20" font-weight="600">Then click New</text></g></svg>
+<ol><li>At the top of the sidebar, select the speech-bubble button, then click <b>New</b>.</li>
+<li>If the message box offers Chat and Cowork, choose <b>Cowork</b>. If it doesn't, carry on.</li>
+<li>Send this message:</li></ol>
+<pre class="wrap" id="p1">Open the SpecDeck library.</pre>
+<button class="copy" id="c-p1" data-for="p1">Copy message</button>
+<p>If Claude asks for permission to use SpecDeck, allow it. Claude pauses until you answer, here and in the later steps.</p>
+<p>The library should open in the chat. It will be empty at first. Your saved reports will appear there later.</p></div></div>
+
+<div class="step"><div class="n">6</div><div><h3>Give Claude your data</h3>
+<p>Make a project folder in Documents with a folder called <code>Data</code> inside it. Copy your whole Bruker experiment folders into <code>Data</code>, and keep the originals somewhere else.</p>
+<pre>My-NMR-project
+└── Data
+    └── Sample1
+        └── 10
+            ├── fid
+            ├── acqus
+            └── pdata</pre>
+<p>In the message box, use the folder or <b>+</b> control to add <code>My-NMR-project</code>, and allow access when asked. Keep the Claude app open while it works.</p></div></div>
+
+<div class="step"><div class="n">7</div><div><h3>Fill in the three-block template</h3>
+<p>Describe your experiment, say what you want to know, then add anything else. </p>
+<p><b>Always include the volumes you mixed in each tube.</b> NMR measures the concentration in the tube, after dilution. Claude needs the volumes to compare that with your original sample. For example, 100 µL of a 1 mM standard in a 500 µL tube should measure 0.2 mM, not 1 mM.</p>
+<pre class="wrap" id="p2">1. EXPERIMENTAL DESIGN
+Data folder:
+Standards (concentrations and volumes per tube):
+Biological samples (names, groups, replicates and volumes per tube):
+Spike-in samples (names, spike concentrations and volumes per tube):
+Reference compound and its concentration in the final tube:
+Runs to leave out:
+
+2. DATA ANALYSIS
+Standards
+- Calculate each concentration from the reference peak. Does it match the known concentration?
+
+Spike-ins
+- Subtract what was already in the unspiked sample. How much of the added spike is recovered?
+
+Biological samples
+- Label each peak with the most likely molecule. Mark peaks that are uncertain, unknown or overlapping.
+- Give the area of each labeled peak.
+- Calculate the concentration of these molecules in the original sample:
+- For each molecule, use a peak that does not overlap with others. Tell me which peak you used and how many protons it represents.
+- Compare the replicates and groups.
+
+3. ANYTHING ELSE
+- Use SpecDeck to make an interactive report and open it here.
+- Save an HTML copy in my data folder so I can open it in Safari.
+- Tell me about any tube that looks wrong.
+- Do not change my original data.</pre>
+<button class="copy" id="c-p2" data-for="p2">Copy blank template</button>
+<p>Delete any part of the data analysis that you don't need.</p>
+<p><b>Example: ethanol standards, spike-ins and WT supernatants</b></p>
+<pre class="wrap" id="p4">1. EXPERIMENTAL DESIGN
+Data folder: Data
+Standards: ethanol at 0.01, 0.05, 0.1, 0.5, 1, 2, 5, 10 and 20 mM. Each tube has 100 uL standard + 400 uL buffer mix.
+Biological samples: supernatant from WT replicates A, B and C (New D2O tubes, no spike). Each tube has 100 uL supernatant + 400 uL buffer mix.
+Spike-in samples: WT A, B and C, each with 25 mM or 50 mM ethanol. Each tube has 90 uL supernatant + 10 uL ethanol + 400 uL buffer mix.
+Reference: TSP-d4, 0.0397 mM in the final tube.
+Runs to leave out: Old D2O tubes, and experiment 10 of the 0.1 and 0.5 mM standards.
+
+2. DATA ANALYSIS
+Standards
+- Calculate ethanol from the TSP-d4 peak. Does it match the known concentration?
+
+Spike-ins
+- Subtract the ethanol already in the matching sample without a spike. How much of the added ethanol is recovered?
+
+Biological samples
+- Label each peak with the most likely molecule. Mark peaks that are uncertain, unknown or overlapping.
+- Give the area of each labeled peak.
+- Calculate the concentration of these molecules in the original supernatant: ethanol and glucose.
+- For each molecule, use a peak that does not overlap with others. Tell me which peak you used and how many protons it represents.
+- Compare replicates A, B and C.
+
+3. ANYTHING ELSE
+- Use SpecDeck to make an interactive report and open it here.
+- Save an HTML copy in my data folder so I can open it in Safari.
+- Tell me about any tube that looks wrong.
+- Do not change my original data.</pre>
+<button class="copy" id="c-p4" data-for="p4">Copy example</button>
+</div></div>
+
+<div class="step"><div class="n">8</div><div><h3>Explore the report and ask questions</h3>
+<p>The report opens in the chat and stays in your SpecDeck library. Click a peak's diamond marker to read about it, then ask Claude about it in the same chat. Include the sample and ppm so it knows which peak you mean. For example:</p>
+<pre class="wrap" id="p3">Look again at the peak near 3.66 ppm in the 1 mM standard. Does another signal overlap it? Update the report.</pre>
+<button class="copy" id="c-p3" data-for="p3">Copy example</button>
+</div></div>
+
+<div class="step"><div class="n">9</div><div><h3>Open the report in Safari</h3>
+<p>You can do this in two ways:</p>
+<ul><li><b>Live link:</b> ask Claude, "Give me a SpecDeck browser link to this report," and open the link in Safari. It works only on your Mac, while Claude is running.</li>
+<li><b>HTML copy:</b> in Finder, Control-click the <code>.html</code> file in your data folder and choose <b>Open With &gt; Safari</b>. It works offline and you can send it to someone, but it doesn't update. It contains your data, so share it carefully.</li></ul></div></div>
+</div></section>
+
+<section class="band" id="explore"><div class="in"><h2>Use the plot</h2>
+<dl>
+<dt>Zoom in</dt><dd>Drag across a region of the spectrum.</dd>
+<dt>Move sideways</dt><dd>Hold Shift and drag.</dd>
+<dt>Go back to the full view</dt><dd>Click the round reset arrow.</dd>
+<dt>Make small peaks taller</dt><dd>Click <b>+</b>. Click <b>−</b> to shrink them. This changes the display only, not the data.</dd>
+<dt>Read about a peak</dt><dd>Click its diamond marker. The details appear below the plot.</dd>
+<dt>Hide the markers</dt><dd>Click the eye button.</dd>
+<dt>Switch spectra or tables</dt><dd>Use the tabs along the top. The first button switches between groups of tabs.</dd>
+</dl></div></section>
+
+<section class="band soft" id="check"><div class="in"><h2>Check the results before you use them</h2>
+<p>Claude can make mistakes. Open the report and ask yourself these questions before you use any number.</p>
+<dl>
+<dt>Are all my samples there?</dt><dd>Count the tubes and check that each one has the right name.</dd>
+<dt>Did Claude use the right recipe?</dt><dd>Compare the volumes and the TSP concentration in the report with your lab notebook. A wrong volume makes every result wrong.</dd>
+<dt>Is the TSP peak at 0 ppm?</dt><dd>If it isn't, all the other peaks are shifted too, and Claude may have named them wrongly.</dd>
+<dt>Did Claude measure the whole peak, and only that peak?</dt><dd>Zoom in. The measured area should start and end on the flat line beside the peak. If a second peak is mixed in, the concentration will be too high.</dd>
+<dt>Is the peak far enough from water?</dt><dd>Water appears at about 4.7 ppm. The instrument hides the water signal, and that can shrink peaks close to it. Don't use those peaks to calculate a concentration.</dd>
+<dt>Is the peak really what Claude says it is?</dt><dd>Treat each name as a good guess. To be sure, add a little of the pure compound to your sample and run it again. The same peak should grow.</dd>
+<dt>Can I get the same number by hand?</dt><dd>Pick one sample and try it. For ethanol: (CH₃ area ÷ 3) ÷ (TSP area ÷ 9) × TSP concentration. If the CH₃ area is 16, the TSP area is 9 and TSP is 0.0397 mM, ethanol in the tube is about 0.21 mM.</dd>
+</dl>
+<p>If something looks wrong, ask Claude to explain it or fix it. Then go through the report with your supervisor.</p></div></section>
+
+<section class="band" id="fix"><div class="in"><h2>Fix common problems</h2>
+<dl>
+<dt>Local MCP servers says "No servers added"</dt><dd>Quit Claude with Cmd+Q, go into the <code>SpecDeck</code> folder in Terminal, run the block in step 4 again, then reopen Claude.</dd>
+<dt><code>specdeck</code> shows "Failed" or "Server disconnected"</dt><dd>In Terminal, go into the <code>SpecDeck</code> folder and repeat steps 3 and 4. If it still fails, click <b>View logs</b> and show the last lines to your supervisor.</dd>
+<dt>Claude can't find SpecDeck in a chat</dt><dd>Quit and reopen Claude, then start a new chat and send "Open the SpecDeck library."</dd>
+<dt>Claude reports <code>runtime_unavailable</code></dt><dd>The analysis tools aren't installed. In Terminal, go into the <code>SpecDeck</code> folder and run the first line in step 3 again.</dd>
+<dt>Setup fails on an older Mac</dt><dd>The analysis tools need an Apple silicon Mac (M1 or newer) with macOS 12 or newer. Ask your supervisor about using another computer.</dd>
+<dt>"git: command not found" or a developer tools message</dt><dd>Run <code>xcode-select --install</code> in Terminal, finish the installation, then run the <code>git clone</code> line again.</dd>
+<dt>Safari shows an error or a blank page</dt><dd>You need Safari 17 or newer. Update Safari, then open the file from Finder. For a live link, make sure Claude is running and ask for a new link.</dd>
+<dt>The spectrum is empty or looks wrong</dt><dd>Check that <code>pdata/1/1r</code> exists. If it doesn't, ask Claude to process the raw <code>fid</code>.</dd>
+</dl></div></section>
+
+<footer class="band soft"><div class="in"><p><small>Tested on December 25, 2026 in Cowork on one Mac: opening the library and a report, reading a Bruker experiment, labeling peaks, creating a browser link and saving an HTML copy. That Mac already had SpecDeck's analysis tools, so the first line of step 3 has not been tested on a new Mac. The step 4 block was tested on sample settings, not yet on a Mac. App labels may change.</small></p>
+<p><small>More help: <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">Get started with Claude Cowork</a>, <a href="https://services.dartmouth.edu/TDClient/1806/Portal/KB/Article/172412/Claude-Cowork-Safety-and-Best-Practices">Dartmouth's Cowork safety advice</a>, <a href="https://services.dartmouth.edu/TDClient/1806/Portal/KB/Article/170732/AI-Data-Sensitivity-Guide">Dartmouth's AI data sensitivity guide</a> and <a href="https://github.com/oxpig/SpecDeck">SpecDeck on GitHub</a>.</small></p></div></footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      const pre = document.getElementById(b.dataset.for);
+      try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'Copied'; }
+      catch { getSelection().selectAllChildren(pre); b.textContent = 'Selected, press Cmd+C'; }
+      setTimeout(() => { b.textContent = label; }, 2500);
+    });
+  }
+}
+</script>
+</body></html>
