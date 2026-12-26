@@ -8,6 +8,4 @@ redirect_from:
 
 ### [Analyze NMR data with SpecDeck and Claude Cowork](/files/specdeck-guide.html)
 
-A step-by-step guide to viewing and analyzing NMR spectra on a Mac, written for new lab members. It covers installing and connecting SpecDeck, asking Claude to analyze standards, spike-ins and biological samples, exploring the interactive spectra, and checking the results before using them.
-
-[SpecDeck](https://github.com/oxpig/SpecDeck) is an open-source tool from the Oxford Protein Informatics Group.
+A step-by-step guide on viewing and analyzing NMR spectra on a Mac using [SpecDeck](https://github.com/oxpig/SpecDeck), an open-source tool developed by the Oxford Protein Informatics Group. It walks through installing and connecting SpecDeck, using Claude to analyze standards, spike-ins, and biological samples, exploring interactive spectra, and verifying results before use.
